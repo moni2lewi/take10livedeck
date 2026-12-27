@@ -279,7 +279,68 @@
         We handle all the tech, hosting infrastructure, and payment processing. All you do is pull up on camera and entertain your crowd.
       </p>
  </section>
+<!-- SLIDE 4: 80/20 EARNINGS CALCULATOR -->
+    <section class="slide" data-title="4. 80/20 Earnings">
+      <div class="eyebrow">Transparent Revenue Share • No Hidden Fine Print</div>
+      <h2>Your 80 / 20 Headliner Split Calculator</h2>
+      <p class="lead">
+        Slide the numbers below to see what a single hosted night or monthly residency generates when fans purchase Coin Packs in your room.
+      </p>
+      <div class="calc-box">
+        <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;">
+          <div style="flex:1; min-width:240px;">
+            <label style="font-weight:800; font-size:0.88rem; color:var(--gold-light); display:block; margin-bottom:6px;">
+              Fans Buying Coin Packs in Your Room: <span id="lbl-fans" style="color:#fff;">250</span> Players
+            </label>
+            <input type="range" id="rng-fans" min="50" max="2000" step="50" value="250" oninput="updateCalc()" style="width:100%; accent-color:#f59e0b;" />
+          </div>
+          <div style="flex:1; min-width:240px;">
+            <label style="font-weight:800; font-size:0.88rem; color:var(--gold-light); display:block; margin-bottom:6px;">
+              Average Coin Pack Spend: $<span id="lbl-spend" style="color:#fff;">20</span> / Player
+            </label>
+            <input type="range" id="rng-spend" min="5" max="100" step="5" value="20" oninput="updateCalc()" style="width:100%; accent-color:#f59e0b;" />
+          </div>
+        </div>
 
+        <div class="calc-row">
+          <div class="stat-pill">
+            <div class="stat-label">Net Room Coin Sales (After Card Fees)</div>
+            <div class="stat-num" id="out-net">$4,850</div>
+          </div>
+          <div class="stat-pill" style="border-color:#10b981;">
+            <div class="stat-label">Your 80% Headliner Payout</div>
+            <div class="stat-num green" id="out-host">$3,880</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Take10 Network (20% Ops/Servers)</div>
+            <div class="stat-num" id="out-house">$970</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CALL TO ACTION -->
+    <section class="slide" data-title="5. Let's Lock It In">
+      <div class="eyebrow">Zero Contracts • Pure Partnership</div>
+      <h2>Ready for a 5-Minute Walkthrough?</h2>
+      <p class="lead">
+        No exclusivity, no long-term lock-ins, and zero upfront cost. We built this independently with heart and hustle—and we'd be honored to put you on the VIP Host Throne for our Headliner launch.
+      </p>
+      <div class="card gold-border" style="max-width:680px; margin-bottom:22px;">
+        <div class="card-title">What You Get Immediately Upon Saying "Yes":</div>
+        <div class="card-text">
+          ✅ <strong>Reserved VIP Room Code</strong> across Spades, Poker, Blackjack, Chess &amp; Checkers<br/>
+          ✅ <strong>80% Net Revenue Share</strong> locked into your Host Dashboard<br/>
+          ✅ <strong>Free Promo Coin Bank</strong> ready to drop to your audience on stream<br/>
+          ✅ <strong>Custom Co-Branded Promo Flyer</strong> ready for IG Stories, X, and TikTok
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="https://vercel.app" target="_blank" rel="noopener" class="btn btn-gold">♠️ Test Spades Lounge</a>
+        <a href="https://vercel.app" target="_blank" rel="noopener" class="btn btn-emerald">🃏 Test Poker &amp; Blackjack</a>
+        <a href="https://vercel.app" target="_blank" rel="noopener" class="btn btn-dark">♚ Test Chess &amp; Checkers</a>
+      </div>
+    </section>
   </main>
 
   <footer class="deck-footer">
