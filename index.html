@@ -278,3 +278,60 @@
       <p class="lead">
         We handle all the tech, hosting infrastructure, and payment processing. All you do is pull up on camera and entertain your crowd.
       </p>
+ </section>
+
+  </main>
+
+  <footer class="deck-footer">
+    <button type="button" class="btn btn-dark" id="btn-prev" onclick="prevSlide()">◀ Previous</button>
+    <div style="font-size:0.8rem; color:#94a3b8; font-weight:800;">© 2026 My1stCall LLC • Take10 -Live™ Network</div>
+    <button type="button" class="btn btn-gold" id="btn-next" onclick="nextSlide()">Next Slide ▶</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let curIdx = 0;
+
+    function renderDots() {
+      const wrap = document.getElementById('slide-dots');
+      wrap.innerHTML = '';
+      slides.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot-btn' + (i === curIdx ? ' active' : '');
+        b.textContent = s.getAttribute('data-title');
+        b.onclick = () => goSlide(i);
+        wrap.appendChild(b);
+      });
+      document.getElementById('btn-prev').disabled = curIdx === 0;
+      document.getElementById('btn-next').style.display = curIdx === slides.length - 1 ? 'none' : 'inline-flex';
+    }
+
+    function goSlide(idx) {
+      curIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === curIdx));
+      renderDots();
+    }
+
+    function nextSlide() { goSlide(curIdx + 1); }
+    function prevSlide() { goSlide(curIdx - 1); }
+
+    function updateCalc() {
+      const fans = Number(document.getElementById('rng-fans').value || 250);
+      const spend = Number(document.getElementById('rng-spend').value || 20);
+      document.getElementById('lbl-fans').textContent = fans.toLocaleString();
+      document.getElementById('lbl-spend').textContent = spend.toLocaleString();
+      const gross = fans * spend;
+      const net = Math.round(gross * 0.97);
+      const hostShare = Math.round(net * 0.80);
+      const houseShare = net - hostShare;
+      document.getElementById('out-net').textContent = '$' + net.toLocaleString();
+      document.getElementById('out-host').textContent = '$' + hostShare.toLocaleString();
+      document.getElementById('out-house').textContent = '$' + houseShare.toLocaleString();
+    }
+
+    renderDots();
+    updateCalc();
+  </script>
+</body>
+</html>
